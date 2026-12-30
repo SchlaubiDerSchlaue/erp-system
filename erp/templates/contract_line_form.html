@@ -1,0 +1,11 @@
+{% set key=line.line_key if line else new_line_key %}
+<div class="contract-line"><input type="hidden" name="line_key" value="{{ key }}"><input type="hidden" data-schedule-marker name="schedule_present_{{ key }}" value="1">
+<label class="product-label">Produkt *<select class="contract-product" name="product_id" required><option value="">Produkt auswählen</option>{% for p in products %}<option value="{{ p.id }}" data-price="{{ p.price_cents/100 }}" data-cost="{{ p.cost_cents/100 }}" data-kost1="{{ p.kost1 }}" data-kost2="{{ p.kost2 }}" {{ 'selected' if line and line.product_id==p.id else '' }}>{{ p.name }}{{ ' (archiviert)' if not p.active else '' }}</option>{% endfor %}</select></label>
+<label>Menge *<input name="quantity" required type="number" min="0.001" step="0.001" value="{{ line.quantity_milli/1000 if line else 1 }}"></label>
+<label>Grundpreis netto / Einheit / Periode (EUR) *<input name="price" required type="number" min="0" step="0.01" value="{{ line.price_cents/100 if line else 0 }}"></label>
+<label>Kost1<input name="kost1" maxlength="64" value="{{ line.kost1 if line else '' }}"></label><label>Kost2<input name="kost2" maxlength="64" value="{{ line.kost2 if line else '' }}"></label>
+<label>Postenbeginn (leer = Vertragsbeginn)<input type="date" name="line_start" value="{{ line.start_date or '' if line else '' }}"></label><label>Postenende (einschließlich)<input type="date" name="line_end" value="{{ line.end_date or '' if line else '' }}"></label>
+<div class="line-prices"><h3>Preisgültigkeiten</h3><p class="hint">Diese Preise ersetzen den Grundpreis innerhalb des Zeitraums. Bis-Datum einschließlich; leer = unbefristet. Überschneidungen sind nicht erlaubt.</p>
+<div class="price-periods">{% if line %}{% for period in line.price_periods %}{% include 'price_period_form.html' %}{% endfor %}{% endif %}</div>
+<template class="price-period-template">{% set period=none %}{% include 'price_period_form.html' %}</template><button type="button" class="add-price-period">+ Preisgültigkeit</button></div>
+<div><button type="button" class="remove-contract-line">Posten entfernen</button></div></div>

@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% from 'macros.html' import csrf with context %}{% block content %}
+<form method="post" class="panel form-panel login-panel">{{ csrf() }}<h1>Anmelden</h1><label>Benutzername<input name="username" autocomplete="username" required autofocus maxlength="80"></label><label>Passwort<input type="password" name="password" autocomplete="current-password" required maxlength="200"></label><div class="form-actions"><button class="primary">Anmelden</button></div></form>{% endblock %}

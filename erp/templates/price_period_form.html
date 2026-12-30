@@ -1,0 +1,4 @@
+<div class="price-period"><label>Gültig ab *<input type="date" data-price-prefix="price_from_" name="price_from_{{ key }}" required value="{{ period.valid_from if period else '' }}"></label>
+<label>Gültig bis<input type="date" data-price-prefix="price_to_" name="price_to_{{ key }}" value="{{ period.valid_to or '' if period else '' }}"></label>
+<label>Periodenpreis netto / Einheit (EUR) *<input type="number" data-price-prefix="period_price_" name="period_price_{{ key }}" min="0" step="0.01" required value="{{ period.price_cents/100 if period else '' }}"></label>
+<button type="button" class="remove-price-period">Preis entfernen</button></div>

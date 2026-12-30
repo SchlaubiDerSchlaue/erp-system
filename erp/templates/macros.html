@@ -1,0 +1,4 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endmacro %}
+{% macro badge(status,statuses) %}<span class="badge {{ status }}">{{ statuses[status] }}</span>{% endmacro %}
+{% macro empty(text) %}<div class="empty"><span>▤</span><h3>Noch keine Einträge</h3><p>{{ text }}</p></div>{% endmacro %}
+{% macro heading(title,subtitle) %}<div class="page-heading"><div><div class="eyebrow">SIGNAL / WORKSPACE</div><h1>{{ title }}</h1><p>{{ subtitle }}</p></div>{{ caller() if caller else '' }}</div>{% endmacro %}

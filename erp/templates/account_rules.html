@@ -1,0 +1,7 @@
+<h2 class="form-section">Kontierung</h2><p class="hint">Aktiver Kontenrahmen: <strong>{{ company.account_chart }}</strong>. Beide Zuordnungen bleiben gespeichert. Leere Konten bleiben unzugeordnet.</p>
+<div class="form-grid">{% for key,label in [('revenue_skr03','Erlöskonto SKR03'),('revenue_skr04','Erlöskonto SKR04'),('expense_skr03','Aufwandskonto SKR03'),('expense_skr04','Aufwandskonto SKR04')] %}<label>{{ label }}<input name="{{ key }}" value="{{ item[key] if item else '' }}" maxlength="12" pattern="[0-9]{1,12}"></label>{% endfor %}</div>
+<h3>Regeln nach Land und Steuerfall</h3><p class="hint">Der Steuerfall wird am Vertrag oder Beleg ausdrücklich gewählt. Regeln bestimmen Konto, Steuerschlüssel und Steuersatz. Ein konkretes Land hat Vorrang vor „alle Länder“. Für abweichende Steuerfälle ist eine Regel erforderlich. Steuerschlüssel sind interne Zuordnungen; Reverse-Charge- und OSS-Meldungen werden nicht erstellt.</p>
+<input type="hidden" name="rules_present" value="1"><div id="account-rules">
+{% for rule in account_rules %}{% include 'account_rule_form.html' %}{% endfor %}</div>
+<template id="account-rule-template">{% set rule=none %}{% include 'account_rule_form.html' %}</template>
+<button type="button" id="add-account-rule">+ Kontierungsregel</button>

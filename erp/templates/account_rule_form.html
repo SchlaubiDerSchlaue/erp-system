@@ -1,0 +1,7 @@
+<fieldset class="account-rule"><legend>Kontierungsregel</legend><div class="form-grid">
+<label>Kontenrahmen<select name="rule_chart">{% for chart in ['SKR03','SKR04'] %}<option {{ 'selected' if rule and rule.chart==chart else '' }}>{{ chart }}</option>{% endfor %}</select></label>
+<label>Richtung<select name="rule_direction"><option value="sale">Verkauf</option><option value="purchase" {{ 'selected' if rule and rule.direction=='purchase' else '' }}>Einkauf</option></select></label>
+<label>Land (leer = alle)<input name="rule_country" maxlength="2" pattern="[A-Za-z]{2}" value="{{ rule.country_code if rule else '' }}" placeholder="DE"></label>
+<label>Steuerfall<select name="rule_tax_case">{% for key,label in tax_cases.items() %}<option value="{{ key }}" {{ 'selected' if rule and rule.tax_case==key else '' }}>{{ label }}</option>{% endfor %}</select></label>
+<label>Konto *<input name="rule_account" value="{{ rule.account if rule else '' }}" required pattern="[0-9]{1,12}" maxlength="12"></label><label>USt. (%) *<input name="rule_vat" type="number" min="0" max="100" step="0.01" required value="{{ rule.vat_bp/100 if rule else 19 }}"></label>
+<label>Steuerschlüssel<input name="rule_tax_code" maxlength="64" value="{{ rule.tax_code if rule else '' }}"></label></div><button type="button" class="remove-account-rule">Regel entfernen</button></fieldset>

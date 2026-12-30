@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% from 'macros.html' import heading,csrf with context %}{% block content %}
+{% call heading(title,'Produktstamm, Standardpreise und Kostenstellen.') %}<a class="button" href="{{ url_for('web.products') }}">Zur Übersicht</a>{% endcall %}
+<form method="post" class="panel form-panel">{{ csrf() }}<div class="form-grid">
+<label>Produktname *<input required name="name" value="{{ item.name if item else '' }}"></label>
+<label>Produktart<select name="kind">{% for value,label in [('software','Software'),('data','Börsen- / Wertpapierdaten'),('service','Dienstleistung')] %}<option value="{{ value }}" {{ 'selected' if item and item.kind==value else '' }}>{{ label }}</option>{% endfor %}</select></label>
+<label>Verkaufspreis netto (EUR) *<input required type="number" min="0" step="0.01" name="price" value="{{ item.price_cents/100 if item else 0 }}"></label>
+<label>Einkaufspreis netto (EUR) *<input required type="number" min="0" step="0.01" name="cost" value="{{ item.cost_cents/100 if item else 0 }}"></label>
+<label>Umsatzsteuersatz (%) *<input required type="number" min="0" max="100" step="0.01" name="vat" value="{{ item.vat_bp/100 if item else 19 }}"></label>
+<label>Einheit *<input required name="unit" value="{{ item.unit if item else 'Lizenz' }}"></label>
+<label>Kost1<input name="kost1" maxlength="64" value="{{ item.kost1 if item else '' }}" placeholder="Optionaler Kostenstellencode"></label>
+<label>Kost2<input name="kost2" maxlength="64" value="{{ item.kost2 if item else '' }}" placeholder="Optionaler Kostenstellencode"></label>
+<label>Herkunft<select name="source"><option value="own" {{ 'selected' if not item or item.source=='own' else '' }}>Eigene Erzeugung</option><option value="purchased" {{ 'selected' if item and item.source=='purchased' else '' }}>Eingekauft</option></select></label>
+<label>Bevorzugter Lieferant (optional)<select name="supplier_id"><option value="">Kein Lieferant</option>{% for supplier in suppliers %}<option value="{{ supplier.id }}" {{ 'selected' if item and item.supplier_id==supplier.id else '' }}>{{ supplier.name }}</option>{% endfor %}</select></label>
+</div>{% include 'account_rules.html' %}<p class="hint">Kostenstellen werden in neue Vertragsposten und Belegpositionen übernommen. Nutzungsrechte verwaltest du unter <a href="{{ url_for('contracts.rights') }}">Datenrechte</a>.</p><div class="form-actions"><a class="button" href="{{ url_for('web.products') }}">Abbrechen</a>{% if can_write %}<button class="primary">Produkt speichern</button>{% endif %}</div></form>{% endblock %}

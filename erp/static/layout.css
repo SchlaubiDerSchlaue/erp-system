@@ -1,0 +1,88 @@
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 4px #15244303;
+  margin-bottom: 24px;
+  min-width: 0;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 23px;
+}
+.panel-heading p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.empty { padding: 38px 24px; text-align: center; color: var(--muted); }
+.empty > span { font-size: 30px; color: #91a6c8; }
+.empty h3 { font-size: 16px; color: #53657e; margin: 10px 0; }
+.empty p { font-size: 14px; margin: 0; }
+.estimate {
+  margin: 22px 0;
+  padding: 16px;
+  background: #f6f8fc;
+  border-radius: 7px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+.hint { color: var(--muted); font-size: 14px; }
+.contract-line { display:grid; grid-template-columns:2fr 1fr 1.5fr; gap:14px; padding:20px 0; border-bottom:1px solid var(--line); }
+.contract-line>label:first-child { grid-column:1/-1; }
+.contract-line>.product-label,.line-prices { grid-column:1/-1; }
+.price-period { display:grid; grid-template-columns:1fr 1fr 1.2fr auto; gap:12px; align-items:end; margin:14px 0; padding:14px; background:#f6f8fc; border-radius:7px; }
+.line-prices { min-width:0; }
+.account-rule { margin:18px 0; padding:18px; border:1px solid var(--line); border-radius:8px; }
+.account-rule>button { margin-top:14px; }
+.attachment-row { padding:15px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.attachment-row small { display:block; margin-top:7px; }
+.attachment-row code { word-break:break-all; }
+input[type=checkbox] { width:auto; min-height:0; display:inline; }
+#add-contract-line { margin:18px 0; }
+.contract-facts { margin:25px 0; grid-template-columns:minmax(150px,1fr) minmax(150px,2fr); }
+.contract-facts dd { text-align:left; overflow-wrap:anywhere; }
+.history-entry { border-top:1px solid var(--line); padding:20px 24px; }
+.history-entry summary { cursor:pointer; font-size:14px; }
+.sidebar { overflow-y:auto; }
+#add-line { margin-top: 18px; }
+.main-shell.signed-out { margin-left:0; }
+.login-panel { max-width:460px; margin:40px auto; display:grid; gap:18px; }
+.token-value { font-family:Consolas,monospace; }
+.audit-values { display:grid; grid-template-columns:minmax(110px,auto) 1fr; gap:4px 14px; margin:8px 0; font-size:13px; }
+.audit-values dt { color:var(--muted); }
+.audit-values dd { margin:0; overflow-wrap:anywhere; white-space:pre-line; }
+.audit-values del { color:#a44334; }
+.audit-values ins { color:var(--green); text-decoration:none; }
+th a { color:inherit; }
+.cancel-form { padding: 20px; max-width: 1100px; }
+.cancel-form summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #7ca4f6; outline-offset: 3px; }
+input:focus,select:focus,textarea:focus { border-color: #5f88df; }
+th { font-size: 14px; }
+.invoice-lines th { font-size: 13px; }
+@media (max-width: 1250px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .contract-line { grid-template-columns:1fr; }
+  .price-period { grid-template-columns:1fr; }
+  .contract-facts { grid-template-columns:1fr; gap:4px; }
+  .contract-facts dd { margin-bottom:12px; }
+  .panel-heading { padding: 18px; }
+  .sidebar { position: static; width: 100%; padding: 16px; }
+  .sidebar .workspace,.sidebar-footer,.sidebar .nav-label { display: none; }
+  .sidebar .brand { margin-bottom: 12px; }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sidebar nav a { padding: 7px 10px; margin: 0; }
+  .sidebar nav a > span { display: none; }
+  .main-shell { margin-left: 0; }
+  .kpi-label { font-size: 14px; }
+  .kpi > small { font-size: 12px; }
+  .kpi-bottom { font-size: 12px; }
+}
+@media print {
+  .panel { border: 0; box-shadow: none; border-radius: 0; }
+  .invoice-paper { margin: 0; }
+}

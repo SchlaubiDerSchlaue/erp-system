@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel form-panel"><p class="eyebrow">AKTION NICHT AUSGEFÜHRT</p><h1>{{ heading or 'Bitte Eingaben prüfen.' }}</h1><p>{{ message }}</p><div class="actions"><button type="button" data-back>Zurück zu den Eingaben</button><a class="button" href="{{ url_for('web.dashboard') }}">Zum Überblick</a></div></section>{% endblock %}
